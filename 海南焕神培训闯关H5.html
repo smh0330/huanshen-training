@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海南焕神2元乐享活动·业代培训闯关</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#ff6b35,#f7931e,#ffcc00);min-height:100vh;padding:20px}
+.container{max-width:480px;margin:0 auto}
+.header{text-align:center;padding:25px 0 20px}
+.header::after{content:'';display:block;width:50px;height:4px;background:#fff;border-radius:2px;margin:12px auto 0}
+.header h1{color:#fff;font-size:24px;margin-bottom:6px;text-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.header p{color:rgba(255,255,255,0.95);font-size:14px}
+.progress{background:#fff;border-radius:16px;padding:16px 20px;margin-bottom:20px;box-shadow:0 8px 32px rgba(0,0,0,0.1)}
+.progress-bar{height:10px;background:#f0f0f0;border-radius:5px;overflow:hidden;margin-bottom:10px;box-shadow:inset 0 2px 4px rgba(0,0,0,0.08)}
+.progress-fill{height:100%;background:linear-gradient(90deg,#ff6b35,#ff8c42);width:0%;transition:width 0.6s cubic-bezier(0.4,0,0.2,1);border-radius:5px}
+.progress-text{display:flex;justify-content:space-between;font-size:13px;color:#666;font-weight:500}
+.levels{display:flex;flex-direction:column;gap:14px;padding-bottom:30px}
+.level{background:#fff;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:all 0.3s cubic-bezier(0.4,0,0.2,1);border:2px solid transparent}
+.level:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(0,0,0,0.15);border-color:#ffb088}
+.level.done{border-color:#66BB6A}
+.level.locked{opacity:0.55;cursor:not-allowed}
+.level-num{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#ff6b35,#ff8c42);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;box-shadow:0 4px 15px rgba(255,107,53,0.4);flex-shrink:0}
+.level.done .level-num{background:linear-gradient(135deg,#4CAF50,#66BB6A);box-shadow:0 4px 15px rgba(76,175,80,0.4)}
+.level.locked .level-num{background:#bbb;box-shadow:none}
+.level-info{flex:1}
+.level-info h3{font-size:15px;color:#333;font-weight:600;margin-bottom:4px}
+.level-info p{font-size:12px;color:#999}
+.level-icon{font-size:22px}
+.quiz-box{display:none;background:#fff;border-radius:24px;padding:24px;box-shadow:0 12px 48px rgba(0,0,0,0.12)}
+.quiz-head{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid #f5f5f5}
+.back-btn{width:42px;height:42px;border:none;background:linear-gradient(135deg,#f5f5f5,#e8e8e8);border-radius:12px;font-size:18px;cursor:pointer;transition:all 0.2s}
+.back-btn:hover{background:linear-gradient(135deg,#e8e8e8,#ddd)}
+.quiz-name{flex:1;font-size:16px;font-weight:600;color:#333}
+.quiz-num{font-size:12px;color:#999;background:#f5f5f5;padding:6px 14px;border-radius:20px;font-weight:500}
+.q-title{font-size:16px;line-height:1.7;margin-bottom:20px;color:#222;font-weight:500}
+.opt{padding:16px 18px;border:2px solid #e5e5e5;border-radius:14px;margin-bottom:10px;cursor:pointer;font-size:14px;transition:all 0.25s cubic-bezier(0.4,0,0.2,1);background:#fff;color:#333}
+.opt:hover{background:#fff8f5;border-color:#ffb088;transform:translateX(4px)}
+.opt.sel{border-color:#ff6b35;background:#fff0e8;box-shadow:0 0 0 3px rgba(255,107,53,0.12)}
+.opt.right{border-color:#4CAF50;background:#e8f5e9;box-shadow:0 0 0 3px rgba(76,175,80,0.12)}
+.opt.wrong{border-color:#f44336;background:#ffebee;box-shadow:0 0 0 3px rgba(244,67,54,0.12)}
+.btn-box{margin-top:20px}
+.ok-btn{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff6b35,#ff8c42);color:#fff;font-size:16px;font-weight:600;cursor:pointer;box-shadow:0 6px 24px rgba(255,107,53,0.4);transition:all 0.3s}
+.ok-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,107,53,0.5)}
+.ok-btn:disabled{background:#ccc;box-shadow:none;cursor:not-allowed;transform:none}
+.info{padding:16px;border-radius:14px;margin-top:16px;display:none}
+.info.ok{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);display:block}
+.info.no{background:linear-gradient(135deg,#ffebee,#ffcdd2);display:block}
+.info h4{font-size:16px;margin-bottom:6px;font-weight:600}
+.info.ok h4{color:#2E7D32}
+.info.no h4{color:#C62828}
+.info p{font-size:13px;color:#444;margin-top:8px;line-height:1.6}
+.next-btn{width:100%;padding:16px;border:none;border-radius:14px;background:linear-gradient(135deg,#4CAF50,#66BB6A);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin-top:12px;display:none;box-shadow:0 6px 24px rgba(76,175,80,0.4);transition:all 0.3s}
+.next-btn.show{display:block;animation:slideUp 0.3s ease}
+.next-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(76,175,80,0.5)}
+@keyframes slideUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.ok-page{display:none;text-align:center;padding:60px 20px}
+.ok-page .icon{font-size:80px;animation:bounceIn 0.6s cubic-bezier(0.68,-0.55,0.265,1.55)}
+@keyframes bounceIn{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.ok-page h2{font-size:24px;color:#ff6b35;margin:20px 0 12px;font-weight:700}
+.ok-page p{font-size:14px;color:#666;line-height:1.6}
+.n-btn{padding:16px 40px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff6b35,#ff8c42);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin-top:30px;box-shadow:0 6px 24px rgba(255,107,53,0.4)}
+.final-page{display:none;text-align:center;padding:50px 20px}
+.final-page .t{font-size:100px;animation:bounceIn 0.6s cubic-bezier(0.68,-0.55,0.265,1.55)}
+.final-page h2{font-size:28px;color:#ff6b35;margin:20px 0;font-weight:700}
+.final-page .score{font-size:58px;font-weight:800;background:linear-gradient(135deg,#ff6b35,#ff8c42);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.final-page p{font-size:15px;color:#666;margin-top:16px;line-height:1.7}
+.re-btn{padding:16px 40px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff6b35,#ff8c42);color:#fff;font-size:16px;font-weight:600;cursor:pointer;margin-top:30px;box-shadow:0 6px 24px rgba(255,107,53,0.4)}
+.tips-btn{width:100%;padding:20px;background:linear-gradient(135deg,#ff3b30,#ff6b35);border:none;border-radius:18px;font-size:18px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 8px 30px rgba(255,59,48,0.45);animation:btnPulse 2s infinite;text-shadow:0 1px 2px rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
+.tips-btn::before{content:'❗';font-size:24px}
+@keyframes btnPulse{0%,100%{transform:scale(1);box-shadow:0 8px 30px rgba(255,59,48,0.45)}50%{transform:scale(1.03);box-shadow:0 12px 40px rgba(255,59,48,0.6)}}
+.tip-badge{display:inline-block;padding:5px 14px;background:#fff;color:#ff3b30;border-radius:12px;font-size:13px;font-weight:700}
+.tips-panel{display:none;background:#fff;border-radius:18px;padding:20px;margin-top:14px;border:2px solid #ff6b35;box-shadow:0 8px 30px rgba(255,107,53,0.18)}
+.tips-panel.open{display:block;animation:slideDown 0.35s cubic-bezier(0.4,0,0.2,1)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+.tip{padding:14px;background:#f8f8f8;border-radius:12px;margin-bottom:10px;border-left:4px solid #ff6b35;transition:all 0.2s}
+.tip:last-child{margin-bottom:0}
+.tip:hover{background:#fff5f2}
+.tip h4{font-size:14px;color:#ff6b35;margin-bottom:6px;font-weight:600}
+.tip p{font-size:13px;color:#555;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+    <div id="home">
+        <div class="header">
+            <h1>🚀 海南焕神2元乐享活动</h1>
+            <p>完成闯关，掌握活动要点</p>
+        </div>
+        <div class="progress">
+            <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
+            <div class="progress-text"><span>已通关 <b id="cc">0</b>/2关</span><span>得分 <b id="ts">0</b></span></div>
+        </div>
+        <div class="levels" id="lv"></div>
+        <button class="tips-btn" onclick="toggleTips()"><span class="tip-badge">必看</span>异常情况速查</button>
+        <div class="tips-panel" id="tpanel"></div>
+    </div>
+
+    <div id="qz" class="quiz-box">
+        <div class="quiz-head">
+            <button class="back-btn" onclick="goHome()">←</button>
+            <div class="quiz-name" id="qn"></div>
+            <div class="quiz-num" id="qnum"></div>
+        </div>
+        <div class="q-title" id="qt"></div>
+        <div id="opts"></div>
+        <div class="info" id="inf"></div>
+        <div class="btn-box">
+            <button class="ok-btn" id="ob">确认答案</button>
+            <button class="next-btn" id="nb">下一题 →</button>
+        </div>
+    </div>
+
+    <div id="ok" class="ok-page">
+        <div class="icon">🎉</div>
+        <h2>恭喜通关！</h2>
+        <p id="ot"></p>
+        <button class="n-btn" id="nbtn">下一关 →</button>
+    </div>
+
+    <div id="fin" class="final-page">
+        <div class="t">🏆</div>
+        <h2>全部通关！</h2>
+        <div class="score" id="fs"></div>
+        <p>你已掌握焕神2元乐享活动全部要点<br>可以去门店实战啦！</p>
+        <button class="re-btn" onclick="restart()">重新挑战</button>
+    </div>
+</div>
+
+<script>
+var data=[
+{id:1,title:"活动规则入门",q:[
+{q:"焕神1L装活动价格是多少？",o:["原价6元，微信扫码立减4元，消费者实付2元","原价6元，打8折，消费者实付4.8元","原价6元，买一送一，消费者实付3元"],a:0,e:"活动核心是\"微信扫码立减4元\"，消费者只需实付2元。业代推广时要突出\"只要2元\"这个卖点。"},
+{q:"活动档期限制每人最多参与多少次？",o:["1次","2次","不限次数"],a:1,e:"活动档期内每人最多参与2次，防止刷单作弊，保证活动公平性。"},
+{q:"每个门店的活动参与瓶数上限是多少？",o:["100瓶","200瓶","300瓶"],a:2,e:"每个门店活动期间累计上限300瓶，超出后该门店活动自动结束。"},
+{q:"门店每日参与活动的瓶数上限是多少？",o:["20瓶","40瓶","60瓶"],a:1,e:"门店每日上限40瓶，防止单日刷单，确保活动持续多天惠及更多消费者。"},
+{q:"消费者参与活动的正确操作是什么？",o:["直接扫老板的收款码","必须扫物料码（海报上的二维码），不能扫收款码","在微信里搜索\"焕神\"小程序"],a:1,e:"必须扫物料码才能参与活动！扫收款码无法获得立减，这是最容易出错的地方。"}
+]},
+{id:2,title:"业代报名流程",q:[
+{q:"业代参与活动的正确步骤是什么？\n\n①微信填写问卷 ②扫码进入业务员小程序 ③选择快渠通进入 ④选中活动参与",o:["①→②→③→④","①→③→②→④","③→①→②→④"],a:0,e:"核心一定要先提报业代信息，填写好问卷后台导入后业代方可成功绑定活动进入。"},
+{q:"业代邀请小店老板参与活动的正确步骤是什么？\n\n①扫码物料码 ②扫码老板个人收款码 ③填写店铺信息 ④点击\"确认报名\"",o:["①→②→③→④","①→③→②→④","③→①→②→④"],a:1,e:"核心心法\"扫2码、填1行、点1次确认\"。扫码物料码是第一步，激活活动入口。"},
+{q:"扫码物料码后，可以跳过填写店铺信息直接提交吗？",o:["可以","不可以，必须填写店铺编码"],a:1,e:"店铺名称必须填写，且必须提前提报门店信息，后台导入成功的门店才可以成功参加活动。"},
+{q:"老板参加活动后，实际收到多少钱？",o:["2元（消费者实付金额）","6元（原价），其中4元由平台补贴给老板","4元（活动补贴）"],a:1,e:"老板实收6元（2元+4元补贴），没有损失。补贴实时到账，零钱明细可查。"},
+{q:"门店用的微信收款商业码（蓝底）&经营码可以参加活动吗？",o:["可以","不可以，必须是微信个人收款码（绿色）"],a:1,e:"活动要求微信个人收款码，商户版收款码不支持。绿色底色二维码中间有头像是识别标准。"}
+]}
+];
+
+var tips=[
+{ti:"报错：您不是品牌工作人员",de:"【原因】业代未上报/未填问卷<br>【处理】群内在线表填写业代信息，问卷用填报手机号绑定微信号扫码填写，等待后台绑定"},
+{ti:"报错：店铺编码不存在",de:"【原因】店铺未在后台录入<br>【处理】群内在线表格填店铺信息，等待导入"},
+{ti:"报错：请扫描正确的二维码",de:"【原因】未绑定正确的店主个人收款码<br>【处理】微信个人码-绿色底色中间有头像。只能使用个人码，经营码不行"},
+{ti:"报错：小店未报名或活动已结束",de:"【原因】未用正确微信扫码，报名不成功<br>【处理】必须用填问卷的微信扫码报名，门店出现才算成功"},
+{ti:"消费者不能购买但活动在进行",de:"【原因】配额用完（每日40瓶/总300瓶/每人2次）<br>【处理】检查该门店当日/累计瓶数是否达上限"},
+{ti:"老板查不到补贴到账",de:"【路径】微信→我→服务→钱包→零钱→零钱明细<br>【处理】确认账户，补贴实时两笔入账（2元+4元）"}
+];
+
+var lv=0,qi=0,done=[],score=0,sel=null,answered=false;
+
+function init(){
+    var html="";
+    for(var i=0;i<data.length;i++){
+        var d=data[i];
+        var ok=done.indexOf(d.id)>-1;
+        var lock=i>0&&done.indexOf(data[i-1].id)<0;
+        html+='<div class="level'+(ok?' done':'')+(lock?' locked':'')+'" onclick="';
+        if(!lock) html+='startL('+i+')';
+        html+='">';
+        html+='<div class="level-num">'+(ok?'✓':d.id)+'</div>';
+        html+='<div class="level-info"><h3>'+d.title+'</h3><p>'+d.q.length+'题</p></div>';
+        html+='<div class="level-icon">'+(ok?'✓':(lock?'✗':'○'))+'</div></div>';
+    }
+    document.getElementById('lv').innerHTML=html;
+    document.getElementById('pf').style.width=(done.length/data.length*100)+'%';
+    document.getElementById('cc').innerHTML=done.length;
+    document.getElementById('ts').innerHTML=score;
+    
+    var tHtml="";
+    for(var j=0;j<tips.length;j++){
+        tHtml+='<div class="tip"><h4>'+tips[j].ti+'</h4><p>'+tips[j].de+'</p></div>';
+    }
+    document.getElementById('tpanel').innerHTML=tHtml;
+}
+
+function startL(i){
+    lv=i;qi=0;sel=null;answered=false;
+    document.getElementById('home').style.display='none';
+    document.getElementById('ok').style.display='none';
+    document.getElementById('fin').style.display='none';
+    document.getElementById('qz').style.display='block';
+    showQ();
+}
+
+function showQ(){
+    var d=data[lv],q=d.q[qi];
+    document.getElementById('qn').innerHTML=d.title;
+    document.getElementById('qnum').innerHTML=(qi+1)+'/'+d.q.length;
+    document.getElementById('qt').innerHTML=(qi+1)+'. '+q.q.replace(/\n/g,'<br>');
+    
+    var oHtml="";
+    for(var i=0;i<q.o.length;i++){
+        oHtml+='<div class="opt" id="opt'+i+'" onclick="selOpt('+i+')">'+q.o[i]+'</div>';
+    }
+    document.getElementById('opts').innerHTML=oHtml;
+    document.getElementById('inf').style.display='none';
+    document.getElementById('inf').className='info';
+    document.getElementById('inf').innerHTML='';
+    document.getElementById('ob').style.display='block';
+    document.getElementById('ob').disabled=true;
+    document.getElementById('ob').innerHTML='确认答案';
+    document.getElementById('nb').className='next-btn';
+    sel=null;
+    answered=false;
+}
+
+function selOpt(i){
+    if(answered) return;
+    sel=i;
+    var opts=document.getElementById('opts').children;
+    for(var j=0;j<opts.length;j++){
+        opts[j].className='opt';
+    }
+    document.getElementById('opt'+i).className='opt sel';
+    document.getElementById('ob').disabled=false;
+}
+
+function submitAnswer(){
+    if(sel===null || answered) return;
+    answered=true;
+    var d=data[lv],q=d.q[qi],ok=(sel===q.a);
+    
+    var opts=document.getElementById('opts').children;
+    for(var i=0;i<opts.length;i++){
+        if(i===q.a){
+            opts[i].className='opt right';
+        }else if(i===sel && !ok){
+            opts[i].className='opt wrong';
+        }
+    }
+    
+    var inf=document.getElementById('inf');
+    inf.style.display='block';
+    if(ok){
+        inf.className='info ok';
+        inf.innerHTML='<h4>✓ 回答正确！</h4><p>'+q.e+'</p>';
+        score+=10;
+    }else{
+        inf.className='info no';
+        inf.innerHTML='<h4>✗ 回答错误</h4><p>正确答案：'+q.o[q.a]+'<br><br>'+q.e+'</p>';
+    }
+    
+    document.getElementById('ob').style.display='none';
+    var nb=document.getElementById('nb');
+    nb.className='next-btn show';
+    if(qi<d.q.length-1){
+        nb.innerHTML='下一题 →';
+    }else{
+        nb.innerHTML='完成本关 ✓';
+    }
+}
+
+function nextQ(){
+    var d=data[lv];
+    if(qi<d.q.length-1){
+        qi++;
+        sel=null;
+        showQ();
+    }else{
+        doneL();
+    }
+}
+
+function doneL(){
+    var d=data[lv];
+    if(done.indexOf(d.id)<0) done.push(d.id);
+    document.getElementById('qz').style.display='none';
+    document.getElementById('ok').style.display='block';
+    document.getElementById('ot').innerHTML='已完成《'+d.title+'》，获得 '+d.q.length*10+' 分！';
+    var nbtn=document.getElementById('nbtn');
+    if(lv<data.length-1){
+        nbtn.innerHTML='下一关 →';
+        nbtn.onclick=function(){ nextLevel(); };
+    }else{
+        nbtn.innerHTML='查看成绩';
+        nbtn.onclick=function(){ showFin(); };
+    }
+    init();
+}
+
+function nextLevel(){
+    if(lv<data.length-1) startL(lv+1);
+    else showFin();
+}
+
+function showFin(){
+    document.getElementById('ok').style.display='none';
+    document.getElementById('fin').style.display='block';
+    document.getElementById('fs').innerHTML=score+'分';
+}
+
+function goHome(){
+    document.getElementById('qz').style.display='none';
+    document.getElementById('ok').style.display='none';
+    document.getElementById('fin').style.display='none';
+    document.getElementById('home').style.display='block';
+    init();
+}
+
+function restart(){
+    lv=0;qi=0;done=[];score=0;sel=null;answered=false;
+    goHome();
+}
+
+function toggleTips(){
+    var panel=document.getElementById('tpanel');
+    panel.classList.toggle('open');
+}
+
+document.getElementById('ob').onclick=submitAnswer;
+document.getElementById('nb').onclick=nextQ;
+
+init();
+</script>
+</body>
+</html>
